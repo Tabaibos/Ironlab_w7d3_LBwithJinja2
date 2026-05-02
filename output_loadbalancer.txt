@@ -1,0 +1,21 @@
+
+PLAY [Configure Load Balancer with Jinja2] *************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [lb]
+
+TASK [Install Apache and load-balancing modules] *******************************
+changed: [lb]
+
+TASK [Enable Apache proxy modules] *********************************************
+changed: [lb]
+
+TASK [Deploy load-balancer vhost from template] ********************************
+changed: [lb]
+
+RUNNING HANDLER [restart apache] ***********************************************
+changed: [lb]
+
+PLAY RECAP *********************************************************************
+lb                         : ok=5    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,32 @@
+# deploy-webservers.yml
+- name: Configure Web Servers with Jinja2
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Ensure Apache is enabled and running
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Deploy index.html from template
+      template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: "0644"
+      notify: restart apache
+
+  handlers:
+    - name: restart apache
+      service:
+        name: apache2
+        state: restarted

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ansible | Jinja2 Load-Balanced App</title>
+  </head>
+  <body>
+    <h1>Hello from {{ inventory_hostname }}!</h1>
+    <p>IP Address: {{ ansible_host }}</p>
+    <p>Served at: {{ lookup('pipe', 'date') }}</p>
+  </body>
+</html>

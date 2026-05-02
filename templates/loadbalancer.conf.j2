@@ -1,0 +1,14 @@
+<VirtualHost *:80>
+  ProxyRequests Off
+  ProxyPreserveHost On
+
+  <Proxy "balancer://my_web_cluster">
+    {% for ws in web_servers %}
+      BalancerMember http://{{ ws }}
+    {% endfor %}
+    ProxySet lbmethod=byrequests
+  </Proxy>
+
+  ProxyPass / balancer://my_web_cluster/
+  ProxyPassReverse / balancer://my_web_cluster/
+</VirtualHost>

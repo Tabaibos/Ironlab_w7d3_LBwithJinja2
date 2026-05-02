@@ -1,0 +1,10 @@
+instance_private_ips = {
+  "load-balancer" = "3.85.176.144"
+  "web-server-1" = "98.93.162.32"
+  "web-server-2" = "34.207.238.49"
+}
+instance_public_ips = {
+  "load-balancer" = "3.85.176.144"
+  "web-server-1" = "98.93.162.32"
+  "web-server-2" = "34.207.238.49"
+}
